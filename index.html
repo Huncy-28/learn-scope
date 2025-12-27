@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Performance Analytics System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Student Performance Analytics System</h1>
+        <nav>
+            <button id="adminBtn" class="nav-btn active">Admin View</button>
+            <button id="studentBtn" class="nav-btn">Student View</button>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Admin Section -->
+        <section id="adminSection" class="view-section active">
+            <div class="admin-container">
+                <h2>Admin Dashboard</h2>
+                
+                <div class="admin-controls">
+                    <h3>Add New Student</h3>
+                    <form id="addStudentForm">
+                        <div class="form-group">
+                            <label for="studentName">Student Name:</label>
+                            <input type="text" id="studentName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="studentId">Student ID:</label>
+                            <input type="text" id="studentId" required>
+                        </div>
+                        <button type="submit">Add Student</button>
+                    </form>
+                    
+                    <h3>Add Performance Data</h3>
+                    <form id="addPerformanceForm">
+                        <div class="form-group">
+                            <label for="selectStudent">Select Student:</label>
+                            <select id="selectStudent" required>
+                                <option value="">-- Select Student --</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Subject:</label>
+                            <select id="subject" required>
+                                <option value="Math">Math</option>
+                                <option value="Science">Science</option>
+                                <option value="English">English</option>
+                                <option value="History">History</option>
+                                <option value="Art">Art</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="grade">Grade (%):</label>
+                            <input type="number" id="grade" min="0" max="100" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="date">Date:</label>
+                            <input type="date" id="date" required>
+                        </div>
+                        <button type="submit">Add Performance Data</button>
+                    </form>
+                </div>
+                
+                <div class="reports-section">
+                    <h3>Performance Reports</h3>
+                    <div class="report-filters">
+                        <label for="reportStudentFilter">Filter by Student:</label>
+                        <select id="reportStudentFilter">
+                            <option value="all">All Students</option>
+                        </select>
+                        
+                        <label for="reportSubjectFilter">Filter by Subject:</label>
+                        <select id="reportSubjectFilter">
+                            <option value="all">All Subjects</option>
+                            <option value="Math">Math</option>
+                            <option value="Science">Science</option>
+                            <option value="English">English</option>
+                            <option value="History">History</option>
+                            <option value="Art">Art</option>
+                        </select>
+                    </div>
+                    
+                    <div id="reportsContainer">
+                        <!-- Reports will be generated here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Student Section -->
+        <section id="studentSection" class="view-section">
+            <div class="student-container">
+                <h2>Student Dashboard</h2>
+                
+                <div class="student-selection">
+                    <h3>Select Your Profile</h3>
+                    <select id="studentSelect">
+                        <option value="">-- Select Your Name --</option>
+                    </select>
+                </div>
+                
+                <div id="studentDashboard" class="hidden">
+                    <div class="student-info">
+                        <h3 id="currentStudentName">Student Name</h3>
+                        <p>Student ID: <span id="currentStudentId"></span></p>
+                    </div>
+                    
+                    <div class="performance-overview">
+                        <h3>Performance Overview</h3>
+                        <div class="overview-stats">
+                            <div class="stat-card">
+                                <h4>Average Grade</h4>
+                                <p id="avgGrade">--</p>
+                            </div>
+                            <div class="stat-card">
+                                <h4>Highest Subject</h4>
+                                <p id="highestSubject">--</p>
+                            </div>
+                            <div class="stat-card">
+                                <h4>Lowest Subject</h4>
+                                <p id="lowestSubject">--</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="performance-details">
+                        <h3>Subject Performance</h3>
+                        <div id="subjectPerformance">
+                            <!-- Subject performance will be shown here -->
+                        </div>
+                    </div>
+                    
+                    <div class="progress-trend">
+                        <h3>Progress Trend</h3>
+                        <div id="progressChart">
+                            <!-- Chart will be rendered here -->
+                        </div>
+                    </div>
+                    
+                    <div class="recommendations">
+                        <h3>Recommendations</h3>
+                        <ul id="recommendationList">
+                            <!-- Recommendations will be shown here -->
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
